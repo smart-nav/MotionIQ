@@ -1,0 +1,25 @@
+﻿# Ballistics - Requirements
+# Python 3.9+
+#
+# Install PyTorch FIRST (CPU or GPU):
+#   CPU:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   GPU (CUDA 12.1): pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# Then:
+#   pip install -r requirements.txt
+
+ultralytics>=8.2.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+opencv-python>=4.8.0
+Pillow>=9.5.0
+numpy>=1.24.0
+
+PyYAML>=6.0
+tqdm>=4.65.0
+
+# Only needed if you use scripts/download_keremberke.py
+datasets>=2.18.0
+
+# Plotting (optional but useful for benchmark output)
+matplotlib>=3.7.0

@@ -1,0 +1,38 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Model weights — host on Releases instead
+*.pt
+*.onnx
+*.engine
+*.hef
+
+# Training artefacts
+runs/
+logs/
+models/weights/*/
+!models/weights/.gitkeep
+
+# Datasets — too big / licensing
+dataset/*/
+!dataset/README.md
+
+# Videos
+videos/input/*
+videos/output/*
+!videos/*/.gitkeep
+
+# Test/eval outputs
+*.json
+!configs/*.json

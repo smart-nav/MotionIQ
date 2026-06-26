@@ -1,0 +1,94 @@
+﻿# ============================================================
+# BALLISTICS - Training Config
+# FINAL VERSION - tuned to eliminate false positives on players
+# ============================================================
+
+data_yaml: dataset/football/data.yaml
+weights_dir: models/weights
+logs_dir: logs
+
+models:
+  yolov8s:
+    base: yolov8s.pt
+    weights_out: models/weights/yolov8s/
+  yolov9t:
+    base: yolov9t.pt
+    weights_out: models/weights/yolov9t/
+  rtdetr-l:
+    base: rtdetr-l.pt
+    weights_out: models/weights/rtdetr-l/
+
+training:
+  epochs: 100
+  imgsz: 640
+  batch: 8
+  workers: 0
+  device: cpu
+  patience: 30
+  save_period: 10
+  cos_lr: true
+  multi_scale: false
+  cache: false
+
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 10.0
+  translate: 0.1
+  scale: 0.5
+  shear: 2.0
+  perspective: 0.0002
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.1
+  copy_paste: 0.1
+
+loss:
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+
+# ============================================================
+# NMS SETTINGS - tuned from real-world testing on broadcast footage
+# max_det: 3       -> a pitch has at most 1 ball, never allow 100 boxes
+# conf_threshold:0.50 -> filters out player heads / audience noise
+# iou_threshold: 0.25 -> aggressive GreedyNMS merges duplicate boxes
+# ============================================================
+nms:
+  conf_threshold: 0.50
+  iou_threshold: 0.25
+  max_det: 3
+  agnostic: false
+
+sahi:
+  slice_height: 640
+  slice_width: 640
+  overlap_height_ratio: 0.3
+  overlap_width_ratio: 0.3
+  conf_threshold: 0.50
+  iou_threshold: 0.25
+  postprocess_type: GreedyNMSpostprocess
+  postprocess_match_threshold: 0.25
+
+ball_mode:
+  conf_threshold: 0.40
+  iou_threshold: 0.25
+  imgsz: 640
+  sahi_enabled: true
+  tta_enabled: false
+  sahi_slice_height: 512
+  sahi_slice_width: 512
+  sahi_overlap_height_ratio: 0.3
+  sahi_overlap_width_ratio: 0.3
+  max_det: 3
+
+video:
+  show_trails: true
+  trail_length: 15
+  box_thickness: 2
+  font_scale: 0.6
+  fps_display: true
+  frame_count_display: true
+  eta_display: true
